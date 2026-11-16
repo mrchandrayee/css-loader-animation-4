@@ -1,0 +1,285 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: #080b13;
+  color: #f4f7ff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 20px 18px 36px;
+  background: #080b13;
+}
+
+.page {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 13px 0 24px;
+  color: #a9cfff;
+  text-align: center;
+  font-size: clamp(23px, 4vw, 38px);
+  line-height: 1.2;
+  font-weight: 800;
+  text-shadow: 0 0 4px #388cff, 0 0 14px rgba(63, 139, 255, .55);
+}
+
+.loader-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 14px;
+  border: 3px solid #f5822a;
+  background: #0b0f19;
+}
+
+.loader-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #2b3343;
+  border-radius: 20px;
+  background: #1a202d;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.preview {
+  height: 190px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #07101d;
+}
+
+.code-panel {
+  min-height: 170px;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 15px;
+  background: #07101d;
+}
+
+.code-panel h2 {
+  margin: 0 0 13px;
+  color: #f3f5fb;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.code-panel pre {
+  margin: 0;
+  overflow-x: auto;
+  color: #91bdf4;
+  font: 13px/1.55 "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 1. Flip Cube */
+.flip-cube {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #ff5a43, #ff9b27);
+  box-shadow: 0 0 22px rgba(255, 91, 52, .45);
+  animation: flipCube 1.5s infinite ease-in-out;
+}
+@keyframes flipCube {
+  0%, 100% { transform: perspective(180px) rotateY(0) rotateX(0); }
+  50% { transform: perspective(180px) rotateY(180deg) rotateX(180deg); }
+}
+
+/* 2. Conic Gradient Spinner */
+.conic-spinner {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: conic-gradient(#f472b6, #8b5cf6, #38bdf8, #10b981, #f472b6);
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+.conic-spinner::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: inherit;
+  background: #07101d;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* 3. Double Ring */
+.double-ring {
+  width: 76px;
+  height: 76px;
+  border: 5px solid rgba(96, 165, 250, .12);
+  border-top-color: #38bdf8;
+  border-bottom-color: #f472b6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+.double-ring span {
+  position: absolute;
+  inset: 17px;
+  border: 2px solid #647fba;
+  border-radius: 50%;
+  opacity: .7;
+}
+
+/* 4. Ripple */
+.ripple {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+.ripple span {
+  position: absolute;
+  inset: 20px;
+  border: 4px solid #60a5fa;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 1.8s infinite;
+}
+.ripple span:nth-child(2) { animation-delay: .9s; }
+@keyframes ripple {
+  0% { transform: scale(.25); opacity: .9; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* 5. Hourglass */
+.hourglass {
+  position: relative;
+  width: 54px;
+  height: 76px;
+  animation: hourglass-turn 1.6s infinite ease-in-out;
+}
+.hourglass::before,
+.hourglass::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 27px solid transparent;
+  border-right: 27px solid transparent;
+  animation: 1.6s infinite ease-in-out;
+}
+.hourglass::before {
+  top: 0;
+  border-top: 0;
+  border-bottom: 38px solid #f59e0b;
+  animation-name: sand-top;
+}
+.hourglass::after {
+  bottom: 0;
+  border-top: 38px solid #f59e0b;
+  border-bottom: 0;
+  animation-name: sand-bottom;
+}
+@keyframes sand-top {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(.08); opacity: .7; }
+}
+@keyframes sand-bottom {
+  0%, 100% { transform: scaleX(.08); opacity: .65; }
+  50% { transform: scaleX(1); opacity: 1; }
+}
+@keyframes hourglass-turn {
+  0%, 45% { transform: rotate(0); }
+  55%, 100% { transform: rotate(180deg); }
+}
+
+/* 6. Ping Pong */
+.pingpong {
+  position: relative;
+  width: 110px;
+  height: 36px;
+}
+.pingpong span {
+  position: absolute;
+  top: 8px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+}
+.pingpong span:first-child {
+  left: 15px;
+  background: #38bdf8;
+  animation: ping-left 1s ease-in-out infinite alternate;
+}
+.pingpong span:last-child {
+  right: 15px;
+  background: #f43f5e;
+  animation: ping-right 1s ease-in-out infinite alternate;
+}
+@keyframes ping-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(58px); }
+}
+@keyframes ping-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(-58px); }
+}
+
+/* 7. Diamond Orbit */
+.diamond-orbit {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  animation: spin 2s linear infinite;
+}
+.diamond-orbit i {
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.diamond-orbit i:nth-child(1) { top: 0; left: 41px; background: #22d3ee; }
+.diamond-orbit i:nth-child(2) { right: 0; top: 41px; background: #8b5cf6; }
+.diamond-orbit i:nth-child(3) { bottom: 0; left: 41px; background: #a855f7; }
+.diamond-orbit i:nth-child(4) { left: 0; top: 41px; background: #facc15; }
+
+/* 8. Typing Dots */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.typing span {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #9ca3af;
+  animation: type .9s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: .15s; }
+.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes type {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30% { transform: translateY(-11px); opacity: 1; }
+}
+
+.footer {
+  margin: 16px 0 0;
+  color: #68758b;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  body { padding: 14px 10px 25px; }
+  .loader-grid { grid-template-columns: 1fr; gap: 14px; padding: 9px; }
+  .loader-card { padding: 12px; }
+  .preview { height: 180px; }
+  .code-panel { min-height: 140px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}
